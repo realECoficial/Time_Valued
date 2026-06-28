@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+</head>
+<body>
+    <p id="caca"></p>
+    <script src="sample.json">
+        function fetchJSONData() {
+            fetch("sample.json")
+                .then(response => {
+                    if (!response.ok) {
+                        throw new Error(`HTTP error! Status: ${response.status}`);
+                    }
+                    return response.json();  
+                })
+                .then(data => console.log(data))  
+                .catch(error => console.error("Failed to fetch data:", error)); 
+        }
+        fetchJSONData(); 
+        const myObj = JSON.parse(sample);
+        document.getElementById("caca").innerHTML = myObj.site + ", " + myObj.user;
+
+    </script>
+    <p id="demo"></p>
+
+    <script>
+        const d = new Date();
+        let diff = d.getTimezoneOffset();
+        document.getElementById("demo").innerHTML = diff;
+    </script>
+
+</body>
+</html>
